@@ -20,21 +20,12 @@ import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
 @Entity
-@Table(
-    name = "friend_requests",
-    indexes = {
-        @Index(
-            name = "idx_friend_requests_recipient_status",
-            columnList = "recipient_id,status"
-        ),
-        @Index(
-            name = "idx_friend_requests_sender_status",
-            columnList = "sender_id,status"
-        )
-    }
-)
+@Table(name = "friend_requests", indexes = {
+        @Index(name = "idx_friend_requests_recipient_status", columnList = "recipient_id,status"),
+        @Index(name = "idx_friend_requests_sender_status", columnList = "sender_id,status")
+})
 public class FriendRequest {
-    
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -57,7 +48,7 @@ public class FriendRequest {
     @Column(name = "created_at", nullable = false, updatable = false)
     private Instant createdAt;
 
-    @Column(name = "responded_at") //can stay null until response is made
+    @Column(name = "responded_at") // can stay null until response is made
     private Instant respondedAt;
 
     protected FriendRequest() {
@@ -66,7 +57,7 @@ public class FriendRequest {
 
     public FriendRequest(User sender, User recipient) {
         if (sender == null || recipient == null) {
-        throw new IllegalArgumentException("Sender and recipient are required.");
+            throw new IllegalArgumentException("Sender and recipient are required.");
         }
 
         this.sender = sender;
@@ -87,14 +78,14 @@ public class FriendRequest {
     }
 
     private void completeWith(
-        FriendRequestStatus completedStatus,
-        Instant responseTime) {
+            FriendRequestStatus completedStatus,
+            Instant responseTime) {
         if (status != FriendRequestStatus.PENDING) {
-        throw new IllegalStateException("Only pending friend requests can be resolved.");
+            throw new IllegalStateException("Only pending friend requests can be resolved.");
         }
 
         if (responseTime == null) {
-        throw new IllegalArgumentException("Response time is required.");
+            throw new IllegalArgumentException("Response time is required.");
         }
 
         this.status = completedStatus;
@@ -125,4 +116,3 @@ public class FriendRequest {
         return respondedAt;
     }
 }
-
